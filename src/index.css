@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #F8F7F4;
+    color: #18181B;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+#print-root {
+  display: none;
+}
+
+@media print {
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    height: auto !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body.has-print-root #root,
+  body:has(#print-root:not(:empty)) #root {
+    display: none !important;
+  }
+
+  body.has-print-root #print-root,
+  body:has(#print-root:not(:empty)) #print-root {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  body:not(.has-print-root) * {
+    visibility: hidden;
+  }
+  body:not(.has-print-root) #printable-receipt,
+  body:not(.has-print-root) #printable-receipt *,
+  body:not(.has-print-root) #printable-purchase-ride,
+  body:not(.has-print-root) #printable-purchase-ride * {
+    visibility: visible;
+  }
+
+  /* Impresión térmica 80mm / 58mm: texto negro puro y negrita nítida sin tonos opacos */
+  [data-print-sheet="80mm"],
+  [data-print-sheet="58mm"] {
+    color: #000000 !important;
+    font-weight: 700 !important;
+  }
+
+  [data-print-sheet="80mm"] *,
+  [data-print-sheet="58mm"] * {
+    color: #000000 !important;
+    border-color: #000000 !important;
+  }
+
+  [data-print-sheet="80mm"] p,
+  [data-print-sheet="80mm"] span,
+  [data-print-sheet="80mm"] div,
+  [data-print-sheet="80mm"] td,
+  [data-print-sheet="80mm"] th,
+  [data-print-sheet="58mm"] p,
+  [data-print-sheet="58mm"] span,
+  [data-print-sheet="58mm"] div,
+  [data-print-sheet="58mm"] td,
+  [data-print-sheet="58mm"] th {
+    font-weight: 700;
+  }
+}
