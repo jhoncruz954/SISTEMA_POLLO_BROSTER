@@ -1,4 +1,4 @@
-# Brasa Real POS
+# POLLO BROSTER POS
 
 Punto de venta (React + Vite) con backend Express y base de datos SQLite (`node:sqlite`, Node 26 o superior).
 El servidor (`backend/`) es la fuente de verdad: varias cajas comparten ventas, turnos, catálogo y secuenciales SRI sin duplicar folios.
